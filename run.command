@@ -3,10 +3,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 export PYTHONUTF8=1
 mkdir -p .tools logs screenshots
+if [ -n "${W4_VENV:-}" ]; then
+    source "$W4_VENV/bin/activate"
+else
 if [ ! -x .tools/bin/uv ]; then python3 -m pip install --target "$PWD/.tools" uv; fi
 export UV_PYTHON_INSTALL_DIR="$PWD/.tools/python"
 if [ ! -x .venv/bin/python ]; then .tools/bin/uv venv --python 3.11 .venv; fi
 source .venv/bin/activate
+fi
 export AIRFLOW_HOME="$PWD/.airflow"
 export AIRFLOW__CORE__DAGS_FOLDER="$PWD/dags"
 export AIRFLOW__CORE__LOAD_EXAMPLES=False
@@ -22,7 +26,7 @@ export NO_PROXY=localhost,127.0.0.1
 export no_proxy="$NO_PROXY"
 export AIRFLOW__CORE__DONOT_PICKLE=True
 dag=week4_2026201139
-if [ ! -f .tools/installed ]; then
+if [ -z "${W4_VENV:-}" ] && [ ! -f .tools/installed ]; then
     curl -fsSL --retry 3 https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt -o .tools/constraints.txt
     .tools/bin/uv pip install 'apache-airflow==2.10.5' -c .tools/constraints.txt
     .tools/bin/uv pip install 'pyarrow==19.0.1' 'apache-airflow==2.10.5'
@@ -30,6 +34,7 @@ if [ ! -f .tools/installed ]; then
     touch .tools/installed
 fi
 airflow db migrate
+airflow dags reserialize -S "$PWD/dags"
 if [ ! -f .airflow/local-pass ]; then
     umask 077
     pw=$(python -c 'import secrets;print(secrets.token_urlsafe(15))')
