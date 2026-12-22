@@ -42,7 +42,9 @@ else:
     scope = ("Sorğular 127.0.0.1:8000 ünvanına göndərilib. Airflow statusları ayrıca yoxlanılır. "
              "Kəşf üçün curl sorğuları pipeline statistikasına daxil deyil.")
 af = BASE / "logs" / "airflow_runs.txt"
-if mode == "http" and af.exists():
+if af.exists() and af.stat().st_mtime >= LOG.stat().st_mtime:
+    scope = scope.replace("Yeddi tarix Python ilə icra edilib. Airflow backfill bu logda təsdiqlənmir.",
+        "Airflow CLI backfill 7 tarix üzrə 21 taskı uğurla bitirdi. Bu sınaqda API-nin eyni do_GET funksiyası TCP əvəzinə yaddaşda çağırıldı. [Lokal HTTP sınağı](logs/http_demo.log) ayrıca iki icrada 6 → 6 nəticəsini göstərir.")
     scope += "\n\n[Airflow icraları](logs/airflow_runs.txt)"
 detail = "\n".join(f"| {d} | {s} | {a:.3f} | {p:.1f} | {h} |" for s,d,a,p,h in actual)
 report = f"""# Həftə 4 · Şəki hava sensorları

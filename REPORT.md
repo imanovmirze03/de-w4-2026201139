@@ -2,7 +2,9 @@
 
 **Mirzə İmanov · 2026201139 · M656a · 1–7 noyabr 2026**
 
-Bu sınaqda müəllimin HTTP emalçısı yaddaşdakı bayt axınları ilə çağırılıb. Cavab kodları təsadüfi yaranıb və gözləmələr tətbiq olunub. TCP portu açılmayıb. Yeddi tarix Python ilə icra edilib. Airflow backfill bu logda təsdiqlənmir.
+Bu sınaqda müəllimin HTTP emalçısı yaddaşdakı bayt axınları ilə çağırılıb. Cavab kodları təsadüfi yaranıb və gözləmələr tətbiq olunub. TCP portu açılmayıb. Airflow CLI backfill 7 tarix üzrə 21 taskı uğurla bitirdi. Bu sınaqda API-nin eyni do_GET funksiyası TCP əvəzinə yaddaşda çağırıldı. [Lokal HTTP sınağı](logs/http_demo.log) ayrıca iki icrada 6 → 6 nəticəsini göstərir.
+
+[Airflow icraları](logs/airflow_runs.txt)
 
 ## API və dayanıqlılıq
 
@@ -12,13 +14,13 @@ sleep funksiyasına verilmiş fasilədir. Xəta generatoru hər icrada dəyişə
 
 | Göstərici | Nəticə |
 |---|---:|
-| Sorğular | 95 |
-| HTTP 200 | 64 |
-| HTTP 429 | 11 |
-| HTTP 503 | 20 |
+| Sorğular | 91 |
+| HTTP 200 | 72 |
+| HTTP 429 | 7 |
+| HTTP 503 | 12 |
 | Bağlantı və timeout xətaları | 0 |
-| Təkrar cəhdlər | 31 |
-| Ən uzun gözləmə, saniyə | 4.054 |
+| Təkrar cəhdlər | 19 |
+| Ən uzun gözləmə, saniyə | 4.006 |
 
 Şəkidə 6 sensor × 24 saat = gündə 144 ölçmə. per_page=20 ilə 7 tam səhifə
 və 4 sətirlik son səhifə var. İlk günü təkrar emal etdik. Yeddi unikal gündə

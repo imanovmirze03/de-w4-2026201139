@@ -26,3 +26,11 @@ Webserveri dayandırmaq üçün Ctrl+C basın.
 - `W4_RETRIES=3 python run.py --demo` hər səhifə üçün maksimum 4 cəhd edir. Airflow task retries ayrıca parametrdir.
 - FAIL dəyişdikdə sorğu sayı dəyişə bilər. Ölçmələr ID və tarixdən hesablandığı üçün eyni günün Gold nəticələri eyni qalır.
 - Backfill-dən sonra yenilənmiş REPORT.md, logs/pipeline.log, logs/airflow_runs.txt və [şəkillər](screenshots/) saxlanmalıdır. .airflow, .tools və .env paylaşılmır.
+
+## Saxlanılmış icranın əhatəsi
+
+[Airflow statusları](logs/airflow_runs.txt) yeddi uğurlu backfill icrasını göstərir.
+Bu sınaqda test nüsxəsinin DAG modulunda `from run import in_process` və
+`import src.retry` ilə `src.retry.http = in_process` təyin edildi.
+Bütün digər mərhələlər eynidir. [Real HTTP sınağı](logs/http_demo.log)
+şəbəkə üzərindən ayrıca iki dəfə 1 noyabrı emal edib. Jurnalların sayları birləşdirilmir.
