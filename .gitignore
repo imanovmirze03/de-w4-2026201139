@@ -1,0 +1,12 @@
+.env*
+.venv/
+.tools/
+.airflow/
+.runtime/
+__pycache__/
+*.pyc
+*.sqlite*
+bronze/
+silver/
+gold/
+.DS_Store
