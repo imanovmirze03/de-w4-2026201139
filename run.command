@@ -11,6 +11,8 @@ export UV_PYTHON_INSTALL_DIR="$PWD/.tools/python"
 if [ ! -x .venv/bin/python ]; then .tools/bin/uv venv --python 3.11 .venv; fi
 source .venv/bin/activate
 fi
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+export AIRFLOW__CORE__TASK_RUNNER=mac_runner.MacTaskRunner
 export AIRFLOW_HOME="$PWD/.airflow"
 export AIRFLOW__CORE__DAGS_FOLDER="$PWD/dags"
 export AIRFLOW__CORE__LOAD_EXAMPLES=False
@@ -39,12 +41,12 @@ if [ ! -f .airflow/local-pass ]; then
     umask 077
     pw=$(python -c 'import secrets;print(secrets.token_urlsafe(15))')
     airflow users create -u mirza -p "$pw" -f Mirza -l Imanov -r Admin -e mirza@example.invalid
-    echo "$pw" > .airflow/local-pass
+    printf "%s" "$pw" > .airflow/local-pass
 fi
 show_ui() {
     echo "Airflow: http://127.0.0.1:8080/dags/$dag/grid"
     echo "User: mirza | Parol yalnız lokal .airflow/local-pass faylındadır."
-    echo "Parolu görmək üçün ayrıca Terminalda layihə qovluğunda cat .airflow/local-pass yaz."
+    echo "Parolu kopyalamaq üçün yeni terminalda pbcopy < $PWD/.airflow/local-pass"
     echo "Şəkilləri çəkənədək bu pəncərəni açıq saxla. Bitəndə Ctrl+C bas."
     airflow webserver -H 127.0.0.1 -p 8080 > .airflow/ui.log 2>&1
 }

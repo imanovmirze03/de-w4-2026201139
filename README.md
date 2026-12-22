@@ -27,10 +27,10 @@ Webserveri dayandırmaq üçün Ctrl+C basın.
 - FAIL dəyişdikdə sorğu sayı dəyişə bilər. Ölçmələr ID və tarixdən hesablandığı üçün eyni günün Gold nəticələri eyni qalır.
 - Backfill-dən sonra yenilənmiş REPORT.md, logs/pipeline.log, logs/airflow_runs.txt və [şəkillər](screenshots/) saxlanmalıdır. .airflow, .tools və .env paylaşılmır.
 
-## Saxlanılmış icranın əhatəsi
+## Yekun icra
 
-[Airflow statusları](logs/airflow_runs.txt) yeddi uğurlu backfill icrasını göstərir.
-Bu sınaqda test nüsxəsinin DAG modulunda `from run import in_process` və
-`import src.retry` ilə `src.retry.http = in_process` təyin edildi.
-Bütün digər mərhələlər eynidir. [Real HTTP sınağı](logs/http_demo.log)
-şəbəkə üzərindən ayrıca iki dəfə 1 noyabrı emal edib. Jurnalların sayları birləşdirilmir.
+1–7 noyabr üçün [7 uğurlu Airflow icrası](logs/airflow_runs.txt) və 21 uğurlu task təsdiqlənib.
+API 127.0.0.1:8000-də işləyib. [Jurnal](logs/pipeline.log) 1 noyabr üçün iki sınağı
+və yeddi günlük backfill-i əhatə edir. 100 cəhddən 72-si uğurlu olub.
+Erkən [HTTP sınağı](logs/http_demo.log) ayrıca saxlanılıb və bu cəmə daxil deyil.
+Mac-da mac_runner.py hər task üçün ayrıca Python prosesi başladır.
