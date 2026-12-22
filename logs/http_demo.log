@@ -1,0 +1,25 @@
+{"time": "2026-12-22T14:25:17.590+00:00", "id": 2026201139, "mode": "http", "event": "start", "scope": "demo"}
+{"time": "2026-12-22T14:25:17.607+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 1, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:17.610+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 2, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:17.611+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 3, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:17.612+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 4, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:17.613+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 5, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:17.614+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 6, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:17.615+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 7, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:17.616+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 8, "attempt": 1, "status": 429, "retry_after": "2", "wait_s": 2.11}
+{"time": "2026-12-22T14:25:19.739+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 8, "attempt": 2, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:19.741+00:00", "id": 2026201139, "mode": "http", "event": "extract", "day": "2026-11-01", "pages": 8, "rows": 144, "sizes": [20, 20, 20, 20, 20, 20, 20, 4]}
+{"time": "2026-12-22T14:25:22.050+00:00", "id": 2026201139, "mode": "http", "event": "transform", "day": "2026-11-01", "rows": 144, "sensors": 6}
+{"time": "2026-12-22T14:25:22.051+00:00", "id": 2026201139, "mode": "http", "event": "load", "day": "2026-11-01", "before": 0, "after": 6, "daily": 6, "gold": [["S52-1", "2026-11-01", 11.504167, 41.3, 6], ["S52-2", "2026-11-01", 11.35, 46.4, 5], ["S52-3", "2026-11-01", 11.920833, 46.8, 5], ["S52-4", "2026-11-01", 12.25, 54.9, 3], ["S52-5", "2026-11-01", 14.083333, 42.3, 7], ["S52-6", "2026-11-01", 10.433333, 53.5, 5]]}
+{"time": "2026-12-22T14:25:22.052+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 1, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:22.053+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 2, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:22.054+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 3, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:22.055+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 4, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:22.056+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 5, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:22.056+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 6, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:22.057+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 7, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:22.058+00:00", "id": 2026201139, "mode": "http", "event": "request", "day": "2026-11-01", "page": 8, "attempt": 1, "status": 200, "retry_after": "", "wait_s": 0}
+{"time": "2026-12-22T14:25:22.059+00:00", "id": 2026201139, "mode": "http", "event": "extract", "day": "2026-11-01", "pages": 8, "rows": 144, "sizes": [20, 20, 20, 20, 20, 20, 20, 4]}
+{"time": "2026-12-22T14:25:22.061+00:00", "id": 2026201139, "mode": "http", "event": "transform", "day": "2026-11-01", "rows": 144, "sensors": 6}
+{"time": "2026-12-22T14:25:22.061+00:00", "id": 2026201139, "mode": "http", "event": "load", "day": "2026-11-01", "before": 6, "after": 6, "daily": 6, "gold": [["S52-1", "2026-11-01", 11.504167, 41.3, 6], ["S52-2", "2026-11-01", 11.35, 46.4, 5], ["S52-3", "2026-11-01", 11.920833, 46.8, 5], ["S52-4", "2026-11-01", 12.25, 54.9, 3], ["S52-5", "2026-11-01", 14.083333, 42.3, 7], ["S52-6", "2026-11-01", 10.433333, 53.5, 5]]}
+{"time": "2026-12-22T14:25:22.061+00:00", "id": 2026201139, "mode": "http", "event": "idempotent", "first": 6, "second": 6}
