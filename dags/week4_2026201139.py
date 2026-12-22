@@ -1,4 +1,5 @@
 import sys
+import subprocess
 from datetime import timedelta
 from pathlib import Path
 import pendulum
@@ -7,13 +8,18 @@ from airflow.operators.python import PythonOperator
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.extract import extract
-from src.transform import transform
+
 from src.load import load
 
 
 def run_step(step, day):
     print(f"week4_2026201139 | {step} | ds={day}")
-    return {"extract": extract, "transform": transform, "load": load}[step](day)
+    if step == "transform":
+        # Import Arrow in a fresh interpreter, outside the forked Airflow worker.
+        subprocess.run([sys.executable, "-m", "src.transform", day],
+                       cwd=Path(__file__).resolve().parents[1], check=True, timeout=90)
+        return
+    return {"extract": extract, "load": load}[step](day)
 
 
 with DAG(
