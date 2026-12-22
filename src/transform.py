@@ -41,3 +41,8 @@ def transform(day):
                      max(r["pm25"] for r in group), sum(r["pm25"] > 35 for r in group)])
     atomic(BASE / "gold" / day / "daily.json", json.dumps(gold).encode())
     emit("transform", day=day, rows=len(data), sensors=len(gold))
+
+
+if __name__ == "__main__":
+    import sys
+    transform(sys.argv[1])
